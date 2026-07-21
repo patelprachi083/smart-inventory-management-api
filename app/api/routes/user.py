@@ -1,0 +1,30 @@
+from fastapi import APIRouter, Depends
+from sqlalchemy.orm import Session
+
+from app.core.database import get_db
+from app.schemas.user import (
+    UserCreate,
+    UserResponse
+)
+from app.services.user_service import user_service
+
+router = APIRouter(
+    prefix="/users",
+    tags=["Users"]
+)
+
+
+@router.post(
+    "/",
+    response_model=UserResponse,
+    status_code=201
+)
+def create_user(
+    data: UserCreate,
+    db: Session = Depends(get_db)
+):
+
+    return user_service.create_user(
+        db,
+        data
+    )
